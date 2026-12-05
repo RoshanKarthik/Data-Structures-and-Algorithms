@@ -6,10 +6,7 @@ public:
         st.push(s[0]);
         for(int i=1; i<n; i++){
             if(!st.empty()){
-                char ch = st.top();
-                int a = (ch-'a');
-                int b = (s[i]-'a');
-                if(abs(a-b)==1 || ch == 'a' && s[i] == 'z' || ch == 'z' && s[i] == 'a'){
+                if(abs((s[i]-'a')-(st.top()-'a'))==1 || s[i] == 'a' && st.top() == 'z' || s[i] == 'z' && st.top() == 'a'){
                     st.pop();
                     continue;
                 }
