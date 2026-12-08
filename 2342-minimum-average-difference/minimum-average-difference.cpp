@@ -15,6 +15,7 @@ public:
             ll first = prefix[i]/(i+1);
             ll last = (i != n-1) ? (totalSum-prefix[i])/(n-i-1) : 0;
             ll diff = abs(first-last);
+            if(diff == 0) return i;
             if(diff < mini) {
                 mini = diff;
                 ans = i;
