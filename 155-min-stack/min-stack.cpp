@@ -1,30 +1,46 @@
+using ll = long long;
 class MinStack {
 private:
-    stack<pair<int,int>>st;
+    stack<ll>st;
+    ll mini;
 public:
     MinStack() {
-        
+        mini = LLONG_MAX;
     }
     
     void push(int value) {
         if(st.empty()){
-            st.push({value,value});
+            mini = value;
+            st.push(value);
         }
         else{
-            st.push({value,min(value,st.top().second)});
+            if(value > mini){
+                st.push(value);
+            }
+            else{
+                st.push(2LL*value-mini);
+                mini = value;
+            }
         }
     }
     
     void pop() {
+        if(st.empty()) return;
+        ll x = st.top();
         st.pop();
+        if(x < mini){
+            mini = 2LL*mini-x;
+        } 
     }
     
     int top() {
-        return st.top().first;
+        ll x = st.top();
+        if(x < mini) return mini;
+        else return x;
     }
     
     int getMin() {
-        return st.top().second;
+        return mini;
     }
 };
 
